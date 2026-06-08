@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jeneral Store | Ghost Squarespace Mockup</title>
+  <style>
+    :root {
+      --cream: #f7f1e7;
+      --warm-white: #fffaf2;
+      --sand: #e7d8c6;
+      --clay: #b78362;
+      --olive: #6f7158;
+      --moss: #4d5a3d;
+      --ink: #2c2924;
+      --muted: #7a7165;
+      --line: rgba(44, 41, 36, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Georgia, 'Times New Roman', serif;
+      color: var(--ink);
+      background: var(--warm-white);
+      line-height: 1.6;
+    }
+
+    .announcement {
+      background: var(--moss);
+      color: var(--warm-white);
+      text-align: center;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.65rem 1rem;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 250, 242, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    nav {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 1.1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .logo {
+      font-size: 1.3rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.25rem;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-links a {
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.76rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: opacity 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      opacity: 0.55;
+    }
+
+    .button, button {
+      display: inline-block;
+      border: 1px solid var(--ink);
+      color: var(--ink);
+      background: transparent;
+      padding: 0.85rem 1.2rem;
+      text-decoration: none;
+      font-size: 0.76rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .button:hover, button:hover {
+      background: var(--ink);
+      color: var(--warm-white);
+    }
+
+    .button.dark {
+      background: var(--ink);
+      color: var(--warm-white);
+    }
+
+    .button.dark:hover {
+      background: transparent;
+      color: var(--ink);
+    }
+
+    .hero {
+      min-height: 82vh;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 5rem 7vw;
+      background: var(--cream);
+    }
+
+    .eyebrow {
+      font-family: Arial, sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--olive);
+      margin-bottom: 1.2rem;
+    }
+
+    h1, h2, h3 {
+      font-weight: 400;
+      line-height: 1.05;
+    }
+
+    h1 {
+      font-size: clamp(3.2rem, 8vw, 7.4rem);
+      letter-spacing: -0.05em;
+      margin-bottom: 1.4rem;
+    }
+
+    h2 {
+      font-size: clamp(2.2rem, 4.8vw, 4.8rem);
+      letter-spacing: -0.04em;
+      margin-bottom: 1.25rem;
+    }
+
+    h3 {
+      font-size: 1.6rem;
+      margin-bottom: 0.8rem;
+    }
+
+    p {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 660px;
+    }
+
+    .hero-copy p {
+      font-size: 1.17rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-image, .image-panel, .placeholder-image {
+      background:
+        linear-gradient(rgba(44, 41, 36, 0.08), rgba(44, 41, 36, 0.08)),
+        radial-gradient(circle at 20% 20%, #ead5c6 0 12%, transparent 13%),
+        radial-gradient(circle at 65% 30%, #d8b99d 0 9%, transparent 10%),
+        radial-gradient(circle at 40% 70%, #adb28f 0 13%, transparent 14%),
+        linear-gradient(135deg, #f4e7db, #d9c0a5 48%, #8a8f69);
+      position: relative;
+      min-height: 380px;
+    }
+
+    .hero-image::after, .placeholder-image::after, .image-panel::after {
+      content: "IMAGE / BRAND MOMENT";
+      position: absolute;
+      left: 1.2rem;
+      bottom: 1rem;
+      font-family: Arial, sans-serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      color: rgba(255, 250, 242, 0.86);
+      text-transform: uppercase;
+    }
+
+    section {
+      padding: 6rem 7vw;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-intro {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 4rem;
+      align-items: end;
+      margin-bottom: 3rem;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--cream);
+      border: 1px solid var(--line);
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-image {
+      height: 220px;
+      background:
+        linear-gradient(rgba(44, 41, 36, 0.06), rgba(44, 41, 36, 0.06)),
+        linear-gradient(135deg, #dcc0aa, #f7eee5, #87906b);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .card-content {
+      padding: 1.35rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .card a {
+      color: var(--ink);
+      font-family: Arial, sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 600px;
+      padding: 0;
+    }
+
+    .split .text-panel {
+      padding: 6rem 7vw;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: var(--warm-white);
+    }
+
+    .split .image-panel {
+      min-height: 520px;
+    }
+
+    .feature-band {
+      background: var(--moss);
+      color: var(--warm-white);
+      text-align: center;
+    }
+
+    .feature-band p, .feature-band .eyebrow {
+      color: rgba(255, 250, 242, 0.78);
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .feature-band .button {
+      color: var(--warm-white);
+      border-color: var(--warm-white);
+      margin-top: 2rem;
+    }
+
+    .feature-band .button:hover {
+      background: var(--warm-white);
+      color: var(--moss);
+    }
+
+    .page-section {
+      scroll-margin-top: 100px;
+    }
+
+    .mini-list {
+      display: grid;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .mini-item {
+      border-top: 1px solid var(--line);
+      padding-top: 1rem;
+    }
+
+    .mini-item strong {
+      font-weight: 400;
+      font-size: 1.2rem;
+      color: var(--ink);
+    }
+
+    .event-card {
+      background: var(--warm-white);
+      border: 1px solid var(--line);
+      padding: 1.5rem;
+    }
+
+    .event-meta {
+      font-family: Arial, sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.13em;
+      color: var(--olive);
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
+    }
+
+    .visit-block {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 2rem;
+      align-items: stretch;
+    }
+
+    .info-box {
+      background: var(--cream);
+      border: 1px solid var(--line);
+      padding: 2rem;
+    }
+
+    .map-placeholder {
+      min-height: 390px;
+      background:
+        linear-gradient(rgba(44, 41, 36, 0.08), rgba(44, 41, 36, 0.08)),
+        repeating-linear-gradient(45deg, #e8d9c6 0 18px, #f7eee5 18px 36px);
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Arial, sans-serif;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--olive);
+      text-align: center;
+      padding: 2rem;
+    }
+
+    form {
+      display: grid;
+      gap: 1rem;
+      max-width: 760px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 1rem;
+      border: 1px solid var(--line);
+      background: var(--warm-white);
+      font-family: Arial, sans-serif;
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+
+    textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    .newsletter {
+      background: var(--clay);
+      color: var(--warm-white);
+      text-align: center;
+    }
+
+    .newsletter p, .newsletter .eyebrow {
+      color: rgba(255, 250, 242, 0.82);
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .newsletter form {
+      margin: 2rem auto 0;
+      grid-template-columns: 1fr auto;
+      max-width: 620px;
+    }
+
+    .newsletter input {
+      background: rgba(255,255,255,0.16);
+      color: var(--warm-white);
+      border-color: rgba(255,255,255,0.45);
+    }
+
+    .newsletter input::placeholder {
+      color: rgba(255, 250, 242, 0.8);
+    }
+
+    .newsletter button {
+      color: var(--warm-white);
+      border-color: var(--warm-white);
+    }
+
+    footer {
+      background: var(--ink);
+      color: var(--warm-white);
+      padding: 4rem 7vw;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    footer h3 {
+      font-size: 1.4rem;
+    }
+
+    footer p, footer a {
+      color: rgba(255, 250, 242, 0.72);
+      font-size: 0.95rem;
+    }
+
+    footer a {
+      display: block;
+      text-decoration: none;
+      margin-bottom: 0.45rem;
+    }
+
+    .footer-bottom {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.18);
+      font-family: Arial, sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+    }
+
+    @media (max-width: 950px) {
+      nav {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .nav-links {
+        justify-content: flex-start;
+        gap: 0.9rem;
+      }
+
+      .hero, .split, .section-intro, .visit-block, .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .grid-4, .grid-3 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero {
+        min-height: auto;
+      }
+    }
+
+    @media (max-width: 620px) {
+      nav, section, .hero-copy, .split .text-panel, footer {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+      }
+
+      .grid-4, .grid-3, .newsletter form {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        min-height: auto;
+      }
+
+      h1 {
+        font-size: 3.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">Opening Fall 2026 in Narberth, PA · Join the list for first looks and workshop updates</div>
+
+  <header>
+    <nav>
+      <div class="logo">Jeneral Store</div>
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#blooms">Blooms</a>
+        <a href="#provisions">Provisions & Home</a>
+        <a href="#workshops">Workshops</a>
+        <a href="#merch">Merch</a>
+        <a href="#story">Our Story</a>
+        <a href="#visit">Visit Us</a>
+        <a href="#contact">Contact Us</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero page-section">
+      <div class="hero-copy">
+        <div class="eyebrow">Creativity · Together · Main Line</div>
+        <h1>Jeneral Store</h1>
+        <p>A creative gathering place for fresh blooms, thoughtful provisions, hands-on workshops, merch, and community in Narberth.</p>
+        <div class="hero-actions">
+          <a class="button dark" href="#visit">Plan Your Visit</a>
+          <a class="button" href="#workshops">Explore Workshops</a>
+        </div>
+      </div>
+      <div class="hero-image" aria-label="Warm floral and store mood image placeholder"></div>
+    </section>
+
+    <section>
+      <div class="section-intro">
+        <div>
+          <div class="eyebrow">What you’ll find</div>
+          <h2>A shop, studio, and gathering place.</h2>
+        </div>
+        <p>Jeneral Store is designed to feel like a neighborhood third place — somewhere to pick up flowers, find beautiful everyday goods, join a creative workshop, and feel connected to the local community.</p>
+      </div>
+
+      <div class="grid-4">
+        <article class="card">
+          <div class="card-image"></div>
+          <div class="card-content">
+            <div>
+              <h3>Blooms</h3>
+              <p>Seasonal stems, arrangements, floral moments, and fresh color for everyday life.</p>
+            </div>
+            <a href="#blooms">View blooms →</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-image"></div>
+          <div class="card-content">
+            <div>
+              <h3>Provisions & Home</h3>
+              <p>Curated goods for hosting, gifting, gathering, and making home feel intentional.</p>
+            </div>
+            <a href="#provisions">Explore goods →</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-image"></div>
+          <div class="card-content">
+            <div>
+              <h3>Workshops</h3>
+              <p>Creative classes, drop-in craft kits, floral nights, and community events.</p>
+            </div>
+            <a href="#workshops">See workshops →</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-image"></div>
+          <div class="card-content">
+            <div>
+              <h3>Merch</h3>
+              <p>Jeneral Store goods, local pride pieces, totes, apparel, and seasonal drops.</p>
+            </div>
+            <a href="#merch">Shop merch →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="blooms" class="split page-section">
+      <div class="image-panel" aria-label="Blooms image placeholder"></div>
+      <div class="text-panel">
+        <div class="eyebrow">Blooms</div>
+        <h2>Fresh flowers for everyday moments.</h2>
+        <p>From seasonal stems to thoughtful arrangements, the blooms section should feel soft, abundant, and welcoming. This page can show what is currently in season, what floral services are available, and how customers can request something special.</p>
+        <div class="mini-list">
+          <div class="mini-item"><strong>Fresh Stems</strong><p>Rotating flowers available in-store by season.</p></div>
+          <div class="mini-item"><strong>Custom Arrangements</strong><p>Florals for gifts, homes, gatherings, and small celebrations.</p></div>
+          <div class="mini-item"><strong>Floral Workshops</strong><p>Hands-on classes like bouquet building, wreaths, and seasonal arrangements.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="provisions" class="page-section">
+      <div class="section-intro">
+        <div>
+          <div class="eyebrow">Provisions & Home</div>
+          <h2>Thoughtful goods for gathering and gifting.</h2>
+        </div>
+        <p>This page should feel like a curated lookbook instead of a huge online catalog. Use it to show the kinds of products people can expect to find in-store.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="card-image"></div>
+          <div class="card-content"><div><h3>For the Home</h3><p>Candles, vessels, textiles, table pieces, objects, and details that make a room feel lived-in.</p></div></div>
+        </article>
+        <article class="card">
+          <div class="card-image"></div>
+          <div class="card-content"><div><h3>For the Table</h3><p>Pantry goods, hosting pieces, serving items, and small finds for everyday rituals.</p></div></div>
+        </article>
+        <article class="card">
+          <div class="card-image"></div>
+          <div class="card-content"><div><h3>For Gifting</h3><p>Curated gifts for birthdays, hosts, holidays, care packages, and just-because moments.</p></div></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="workshops" class="page-section feature-band">
+      <div class="eyebrow">Workshops</div>
+      <h2>Creative experiences designed to bring people together.</h2>
+      <p>Use this page for upcoming workshops, private event inquiries, drop-in crafting, floral classes, kids programming, and seasonal community gatherings.</p>
+      <a class="button" href="#contact">Ask About a Private Event</a>
+    </section>
+
+    <section>
+      <div class="grid-3">
+        <article class="event-card">
+          <div class="event-meta">Sample Event · Floral</div>
+          <h3>Build-Your-Own Bouquet Night</h3>
+          <p>A hands-on evening where guests choose seasonal stems and learn simple arranging techniques.</p>
+        </article>
+        <article class="event-card">
+          <div class="event-meta">Sample Event · Craft</div>
+          <h3>Drop-In Crafting Afternoon</h3>
+          <p>Easy creative kits available during store hours for kids, friends, families, or solo makers.</p>
+        </article>
+        <article class="event-card">
+          <div class="event-meta">Sample Event · Community</div>
+          <h3>First Friday Gathering</h3>
+          <p>A casual neighborhood event featuring flowers, local makers, music, and seasonal shop moments.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="merch" class="split page-section">
+      <div class="text-panel">
+        <div class="eyebrow">Merch</div>
+        <h2>Wear it, gift it, carry it.</h2>
+        <p>The merch page can be playful and brand-forward. If the store is not doing ecommerce, make this a preview page that tells people the merch is available in-store through limited drops.</p>
+        <div class="mini-list">
+          <div class="mini-item"><strong>Apparel</strong><p>Tees, sweatshirts, hats, and seasonal brand pieces.</p></div>
+          <div class="mini-item"><strong>Everyday Goods</strong><p>Totes, mugs, stickers, notebooks, and small gifts.</p></div>
+          <div class="mini-item"><strong>Local Drops</strong><p>Main Line or Narberth-inspired collections tied to community moments.</p></div>
+        </div>
+      </div>
+      <div class="image-panel" aria-label="Merch image placeholder"></div>
+    </section>
+
+    <section id="story" class="page-section">
+      <div class="section-intro">
+        <div>
+          <div class="eyebrow">Our Story</div>
+          <h2>Built around creativity, connection, and conscious commerce.</h2>
+        </div>
+        <p>Jeneral Store is imagined as a welcoming third place where people can gather, browse, make, and feel part of something local. This page should explain the heart behind the business, not just what it sells.</p>
+      </div>
+      <div class="grid-4">
+        <article class="info-box"><h3>Community</h3><p>A neighborhood space for connection, conversation, and shared experiences.</p></article>
+        <article class="info-box"><h3>Creativity</h3><p>Hands-on workshops, everyday inspiration, and room to make without needing perfection.</p></article>
+        <article class="info-box"><h3>Thoughtful Goods</h3><p>Products selected with care for usefulness, beauty, and meaning.</p></article>
+        <article class="info-box"><h3>Welcome</h3><p>A comfortable, inclusive environment where people feel seen and invited in.</p></article>
+      </div>
+    </section>
+
+    <section id="visit" class="page-section">
+      <div class="section-intro">
+        <div>
+          <div class="eyebrow">Visit Us</div>
+          <h2>Find us in Narberth.</h2>
+        </div>
+        <p>Make this page practical and easy to skim. People should instantly find the address, hours, parking info, and what to expect when they stop by.</p>
+      </div>
+      <div class="visit-block">
+        <div class="info-box">
+          <h3>Jeneral Store</h3>
+          <p><strong>Address</strong><br>104 Forrest Ave<br>Narberth, PA 19072</p>
+          <br>
+          <p><strong>Hours</strong><br>Opening Fall 2026<br>Store hours coming soon</p>
+          <br>
+          <p><strong>What to expect</strong><br>Fresh blooms, curated goods, workshops, merch, and a warm neighborhood feel.</p>
+        </div>
+        <div class="map-placeholder">Map / Parking / Nearby Landmarks Placeholder</div>
+      </div>
+    </section>
+
+    <section id="contact" class="page-section">
+      <div class="section-intro">
+        <div>
+          <div class="eyebrow">Contact Us</div>
+          <h2>Questions, collaborations, floral inquiries, or workshop ideas?</h2>
+        </div>
+        <p>This form can route different types of inquiries: general questions, blooms, workshops, private events, vendor submissions, partnerships, or press.</p>
+      </div>
+      <form>
+        <input type="text" placeholder="Name" />
+        <input type="email" placeholder="Email" />
+        <select>
+          <option>Reason for reaching out</option>
+          <option>General question</option>
+          <option>Blooms / floral inquiry</option>
+          <option>Workshop or private event</option>
+          <option>Vendor / maker inquiry</option>
+          <option>Partnership or press</option>
+        </select>
+        <textarea placeholder="Tell us a little more..."></textarea>
+        <button type="button">Send Message</button>
+      </form>
+    </section>
+
+    <section class="newsletter">
+      <div class="eyebrow">Stay connected</div>
+      <h2>Join the list.</h2>
+      <p>Get opening updates, workshop announcements, fresh blooms, seasonal drops, and local happenings in your inbox.</p>
+      <form>
+        <input type="email" placeholder="Email address" />
+        <button type="button">Sign Up</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h3>Jeneral Store</h3>
+        <p>A creative gathering place for flowers, provisions, workshops, merch, and community on the Main Line.</p>
+      </div>
+      <div>
+        <h3>Visit</h3>
+        <p>104 Forrest Ave<br>Narberth, PA 19072<br>Opening Fall 2026</p>
+      </div>
+      <div>
+        <h3>Explore</h3>
+        <a href="#blooms">Blooms</a>
+        <a href="#provisions">Provisions & Home</a>
+        <a href="#workshops">Workshops</a>
+        <a href="#merch">Merch</a>
+      </div>
+      <div>
+        <h3>Connect</h3>
+        <a href="#contact">Contact Us</a>
+        <a href="#story">Our Story</a>
+        <a href="#visit">Visit Us</a>
+        <a href="#home">Instagram Placeholder</a>
+      </div>
+    </div>
+    <div class="footer-bottom">Ghost website mockup · Built for layout planning before Squarespace design</div>
+  </footer>
+</body>
+</html>
